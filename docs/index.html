@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="MiaoPet ESP32：将 ESP32 小喵编程机改造成可照料、训练、战斗、进化并可靠存档的中文像素电子宠物。"
+    >
+    <meta name="theme-color" content="#f2b134">
+    <title>MiaoPet ESP32 · 掌心里的像素伙伴</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="MiaoPet ESP32 首页">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>MiaoPet <b>ESP32</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">打开菜单</span>
+        <span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="主要导航">
+        <a href="#features">功能</a>
+        <a href="#system">系统</a>
+        <a href="#hardware">硬件</a>
+        <a href="#quality">验证</a>
+        <a href="#license">许可</a>
+      </nav>
+      <a class="button button-small header-cta" data-repo-link href="https://github.com/usottobloom-art">
+        查看源码 <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> ESP32 VIRTUAL PET</p>
+          <h1>把一块开发板，<br>养成掌心里的伙伴。</h1>
+          <p class="hero-lead">
+            MiaoPet 是为 160×128 小屏打造的中文像素电子宠物。照料、训练、战斗、进化与离线成长，
+            都被装进一台可以真正随身携带的 ESP32 设备。
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#features">探索项目</a>
+            <a class="text-link" data-repo-link href="https://github.com/usottobloom-art">GitHub 工程仓库 <span>→</span></a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>18</dt><dd>项原生测试</dd></div>
+            <div><dt>14.5%</dt><dd>静态 RAM</dd></div>
+            <div><dt>30.9%</dt><dd>应用 Flash</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" role="group" aria-label="MiaoPet 设备界面示意图">
+          <div class="sun-disc" aria-hidden="true"></div>
+          <div class="device-shadow" aria-hidden="true"></div>
+          <div class="device">
+            <div class="device-top">
+              <i></i><span>MIAOPET // 01</span><i></i>
+            </div>
+            <div class="screen-shell">
+              <div class="screen-glare" aria-hidden="true"></div>
+              <div class="lcd">
+                <div class="lcd-menu" aria-hidden="true">
+                  <span class="active"><img src="assets/menu-status.png" alt=""></span>
+                  <span><img src="assets/menu-training.png" alt=""></span>
+                  <span><img src="assets/menu-battle.png" alt=""></span>
+                  <span><img src="assets/menu-evolution.png" alt=""></span>
+                </div>
+                <div class="lcd-status"><b>DAY 08</b><span>♥ ♥ ♥</span></div>
+                <div class="pet-field">
+                  <span class="field-mark field-mark-a">·</span>
+                  <img class="pixel-pet" src="assets/meca-dog.png" alt="像素机械犬宠物">
+                  <span class="field-mark field-mark-b">·</span>
+                </div>
+                <div class="lcd-floor"></div>
+              </div>
+            </div>
+            <div class="device-labels"><span>SELECT</span><b>MI△O</b><span>ACTION</span></div>
+            <div class="controls" aria-hidden="true">
+              <div class="dpad"><i></i><i></i></div>
+              <div class="speaker"><i></i><i></i><i></i><i></i></div>
+              <div class="action-buttons"><i>A</i><i>B</i></div>
+            </div>
+          </div>
+          <span class="visual-note note-save">双槽存档 <b>✓</b></span>
+          <span class="visual-note note-time">离线成长 ≤ 24h</span>
+        </div>
+      </section>
+
+      <section class="ticker" aria-label="项目能力概览">
+        <div>
+          <span>中文点阵 UI</span><i>◆</i><span>断电恢复</span><i>◆</i><span>战斗与进化</span><i>◆</i>
+          <span>Wi-Fi / NTP</span><i>◆</i><span>原生规则测试</span><i>◆</i><span>安全刷机</span>
+        </div>
+      </section>
+
+      <section class="section feature-section" id="features">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span></span> PRODUCT LOOP</p>
+          <h2>不是一张会动的图片，<br>是一套完整的养成循环。</h2>
+          <p>每一次照料都会进入规则系统：改变状态、生成反馈，并为成长路线留下可追踪的结果。</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card feature-care reveal">
+            <span class="card-number">01</span>
+            <div class="feature-icon" aria-hidden="true">♥</div>
+            <h3>照料有反馈</h3>
+            <p>喂食、清洁、治疗与休息直接影响饥饿、体力、疲劳与健康，不让菜单成为空入口。</p>
+            <ul><li>七项直接操作</li><li>短动画即时反馈</li></ul>
+          </article>
+
+          <article class="feature-card feature-battle reveal">
+            <span class="card-number">02</span>
+            <div class="battle-stage" role="group" aria-label="机械犬与机械蜘蛛战斗示意">
+              <img src="assets/meca-dog.png" alt="机械犬">
+              <span>⚡</span>
+              <img src="assets/mech-spider.png" alt="机械蜘蛛">
+            </div>
+            <h3>训练与战斗</h3>
+            <p>训练使用小型目标，正式战斗则计算战绩、经验与伤病。双方拥有清楚的入场、攻击与受击节奏。</p>
+            <ul><li>可复现的规则结算</li><li>无多余时机进度条</li></ul>
+          </article>
+
+          <article class="feature-card feature-evolution reveal">
+            <span class="card-number">03</span>
+            <div class="evolution-strip" role="group" aria-label="从训练对象到机械宠物与机甲形态的视觉层级">
+              <img src="assets/training-slime.png" alt="训练用小型生物">
+              <i>›</i><img src="assets/meca-dog.png" alt="机械宠物">
+              <i>›</i><img src="assets/mecha-boss.png" alt="机甲进阶形态">
+            </div>
+            <h3>成长与进化</h3>
+            <p>经验、努力、战绩与照料质量共同决定成长结果。物种内容与规则分离，路线可以被测试和扩展。</p>
+            <ul><li>条件式成长路径</li><li>像素形态分层</li></ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section system-section" id="system">
+        <div class="system-panel reveal">
+          <div class="system-copy">
+            <p class="eyebrow light"><span></span> RESILIENT BY DESIGN</p>
+            <h2>关机不是结束。<br>回来时，它还记得。</h2>
+            <p>
+              V4 存档在 ESP32 NVS 中轮换两个记录槽。CRC32、序列号、字段范围和写后回读共同守住进度；
+              旧格式只读迁移，失败也不会覆盖最后一份有效记录。
+            </p>
+            <a class="inline-chip" href="architecture.md">阅读架构说明 <span>→</span></a>
+          </div>
+          <div class="save-diagram" role="group" aria-label="双槽存档流程图">
+            <div class="save-head"><span>Save V4</span><b>CRC32 VERIFIED</b></div>
+            <div class="save-slots">
+              <div class="save-slot active"><small>SLOT A</small><strong>SEQ 042</strong><span>VALID</span></div>
+              <div class="save-arrow" aria-hidden="true">⇄</div>
+              <div class="save-slot"><small>SLOT B</small><strong>SEQ 041</strong><span>BACKUP</span></div>
+            </div>
+            <div class="save-checks"><span>长度 ✓</span><span>范围 ✓</span><span>校验 ✓</span><span>回读 ✓</span></div>
+          </div>
+        </div>
+
+        <div class="offline-grid reveal">
+          <div>
+            <p class="eyebrow"><span></span> TRUSTED TIME</p>
+            <h3>离线成长，也要有边界。</h3>
+            <p>
+              设备保存可信 UTC 锚点，在手动校时或 NTP 恢复可信后补算离线时间。时间倒退或缺少可信来源时，
+              系统不会凭空猜测成长。
+            </p>
+          </div>
+          <ol class="time-line">
+            <li><b>关机</b><span>保存状态与可信时间锚点</span></li>
+            <li><b>重启</b><span>校验双槽并恢复最新存档</span></li>
+            <li><b>校时</b><span>手动时间或 Wi-Fi / NTP</span></li>
+            <li><b>补算</b><span>最多 24 小时的受控成长</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section hardware-section" id="hardware">
+        <div class="section-heading compact reveal">
+          <p class="eyebrow"><span></span> VERIFIED HARDWARE</p>
+          <h2>为真实设备做的取舍。</h2>
+          <p>渲染预算、存档可靠性与按键反馈，都建立在一台实际可刷写、可携带的机器上。</p>
+        </div>
+
+        <div class="hardware-layout">
+          <div class="spec-board reveal">
+            <div class="chip" aria-hidden="true"><span>ESP32</span><small>D0WD</small></div>
+            <dl>
+              <div><dt>MCU</dt><dd>ESP32-D0WD rev.1</dd></div>
+              <div><dt>Flash</dt><dd>4 MB</dd></div>
+              <div><dt>Display</dt><dd>ST7735 · 160×128</dd></div>
+              <div><dt>Input</dt><dd>方向键 + A / B</dd></div>
+              <div><dt>Audio</dt><dd>GPIO 14 蜂鸣器</dd></div>
+              <div><dt>Framework</dt><dd>Arduino + PlatformIO</dd></div>
+            </dl>
+          </div>
+          <div class="engineering-list reveal">
+            <article><span>01</span><div><h3>小屏分层</h3><p>规则、内容、存档、时间与 UI 解耦；动画只保留当前帧，控制 RAM 占用。</p></div></article>
+            <article><span>02</span><div><h3>显式刷写</h3><p>区分应用镜像与 4 MB 工厂镜像，写入前备份完整 Flash，写入后执行校验。</p></div></article>
+            <article><span>03</span><div><h3>边界透明</h3><p>明确单 app 分区不提供 A/B OTA 回滚，并记录尚待完成的硬件兼容测试。</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section quality-section" id="quality">
+        <div class="quality-copy reveal">
+          <p class="eyebrow light"><span></span> BUILD &amp; TEST</p>
+          <h2>能演示，也能被验证。</h2>
+          <p>纯规则模块摆脱 Arduino 依赖，用桌面 C++17 从源码重新编译。成长、时间、存档、进化、战斗和像素朝向都有自动测试覆盖。</p>
+          <div class="quality-metrics">
+            <div><b>18 / 18</b><span>native tests</span></div>
+            <div><b>47,552 B</b><span>static RAM</span></div>
+            <div><b>991,913 B</b><span>application Flash</span></div>
+          </div>
+        </div>
+        <section class="terminal reveal" aria-label="测试命令与结果">
+          <div class="terminal-bar"><i></i><i></i><i></i><span>miaopet — test</span></div>
+          <pre><code><span class="prompt">$</span> ./scripts/run_native_tests.sh
+
+PASS test_save_codec_v4
+PASS test_time_progress
+PASS test_evolution_rules
+PASS test_battle_rules
+PASS test_sprite_facing
+<span class="muted">… 13 more checks</span>
+
+<span class="success">18 native tests passed.</span></code></pre>
+        </section>
+      </section>
+
+      <section class="section license-section" id="license">
+        <div class="license-card reveal">
+          <p class="eyebrow"><span></span> OPEN, WITH CLEAR BOUNDARIES</p>
+          <h2>代码开放，来源可追溯。</h2>
+          <p>
+            项目代码采用 MIT 许可。页面展示的机械犬、机械蜘蛛、机甲 Boss 与训练生物均来自明确标注为 CC0 1.0 的素材源；
+            第三方字体与依赖继续遵循各自许可。
+          </p>
+          <div class="license-links">
+            <a href="../LICENSE">MIT License <span>↗</span></a>
+            <a href="../NOTICE.md">Third-party notices <span>↗</span></a>
+            <a href="public-release-checklist.md">发布清单 <span>↗</span></a>
+          </div>
+          <small>本项目与任何第三方娱乐或硬件品牌无隶属或背书关系。</small>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#top"><span class="brand-mark">M</span><span>MiaoPet ESP32</span></a>
+      <p>一个从硬件适配到可交付原型的嵌入式作品。</p>
+      <a class="back-top" href="#top">回到顶部 ↑</a>
+    </footer>
+  </body>
+</html>

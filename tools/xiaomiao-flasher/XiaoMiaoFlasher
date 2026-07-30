@@ -1,0 +1,102 @@
+#!/bin/zsh
+
+set -u
+
+app_root="${0:A:h:h:h}"
+flash_helper="${app_root}/Contents/Resources/flash.command"
+default_firmware="${app_root}/Contents/Resources/firmware/default-app.bin"
+
+if [[ ! -x "${flash_helper}" ]]; then
+  /usr/bin/osascript - "${flash_helper}" <<'APPLESCRIPT'
+on run argv
+  display dialog "写入组件不存在或没有执行权限：" & return & (item 1 of argv) with title "小喵固件写入器" buttons {"好"} default button "好" with icon stop
+end run
+APPLESCRIPT
+  exit 1
+fi
+
+if [[ -f "${default_firmware}" ]]; then
+selection=$(/usr/bin/osascript <<'APPLESCRIPT'
+try
+  set answer to display dialog "请选择固件来源。" & return & return & "“正式固件”使用已经验证的稳定版本。" & return & "“选择BIN文件”可以从访达选取其他固件。" & return & return & "无论选择哪一种，写入前都会完整备份设备Flash。" with title "小喵固件写入器" buttons {"取消", "选择BIN文件", "使用正式固件"} default button "使用正式固件" cancel button "取消" with icon caution
+  return button returned of answer
+on error number -128
+  return "取消"
+end try
+APPLESCRIPT
+)
+else
+  selection="选择BIN文件"
+fi
+
+if [[ "${selection}" == "取消" ]]; then
+  exit 0
+fi
+
+firmware_path=""
+write_mode="app"
+
+if [[ "${selection}" == "选择BIN文件" ]]; then
+  selected_result=$(/usr/bin/osascript <<'APPLESCRIPT'
+try
+  set selectedFile to choose file with prompt "选择要写入小喵的 BIN 固件文件"
+  return POSIX path of selectedFile
+on error number -128
+  return ""
+end try
+APPLESCRIPT
+)
+  [[ -n "${selected_result}" ]] || exit 0
+  firmware_path="${selected_result}"
+
+  mode_result=$(/usr/bin/osascript - "${firmware_path}" <<'APPLESCRIPT'
+on run argv
+  try
+    set selectedPath to item 1 of argv
+    set answer to display dialog "已选择：" & return & selectedPath & return & return & "应用固件写入 0x10000，会保留游戏进度和Wi‑Fi设置。" & return & "完整镜像写入 0x0，会覆盖整机和游戏进度，只接受正好4MB的工厂镜像。" with title "选择写入类型" buttons {"取消", "完整镜像 0x0", "应用固件 0x10000"} default button "应用固件 0x10000" cancel button "取消" with icon caution
+    return button returned of answer
+  on error number -128
+    return "取消"
+  end try
+end run
+APPLESCRIPT
+)
+
+  case "${mode_result}" in
+    "应用固件 0x10000")
+      write_mode="app"
+      ;;
+    "完整镜像 0x0")
+      write_mode="factory"
+      warning_result=$(/usr/bin/osascript <<'APPLESCRIPT'
+try
+  set answer to display dialog "完整镜像会覆盖当前固件、分区、游戏进度和Wi‑Fi设置。写入前仍会自动保存完整备份。" & return & return & "只有确认所选文件是4MB完整工厂镜像时才应继续。" with title "确认完整覆盖" buttons {"取消", "确认覆盖整机"} default button "取消" cancel button "取消" with icon stop
+  return button returned of answer
+on error number -128
+  return "取消"
+end try
+APPLESCRIPT
+)
+      [[ "${warning_result}" == "确认覆盖整机" ]] || exit 0
+      ;;
+    *)
+      exit 0
+      ;;
+  esac
+fi
+
+/usr/bin/osascript - "${flash_helper}" "${firmware_path}" "${write_mode}" <<'APPLESCRIPT'
+on run argv
+  set helperPath to item 1 of argv
+  set firmwarePath to item 2 of argv
+  set writeMode to item 3 of argv
+  set terminalCommand to quoted form of helperPath & " --mode " & quoted form of writeMode
+  if firmwarePath is not "" then
+    set terminalCommand to terminalCommand & " --firmware " & quoted form of firmwarePath
+  end if
+  tell application "Terminal"
+    activate
+    do script terminalCommand
+  end tell
+end run
+APPLESCRIPT

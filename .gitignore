@@ -1,0 +1,43 @@
+# macOS / editors
+.DS_Store
+*.swp
+*.tmp
+
+# Local Python and PlatformIO state
+.venv/
+**/.venv/
+firmware/.pio/
+
+# Generated build and test output
+firmware/build/
+*.elf
+*.map
+*.o
+*.a
+*.core
+*coredump*
+*.log
+*.ppm
+
+# Real-device backups and local release packages may contain NVS, Wi-Fi
+# credentials, save data, factory firmware or build-machine paths.
+backups/
+firmware/backups/
+release/
+*.bin
+*.zip
+*.tar.gz
+*.7z
+
+# Keep concise provenance manifests and converted, reviewed assets. Do not
+# commit downloaded archives, extracted source packs or saved web pages.
+firmware/assets/**/downloads/
+firmware/assets/**/extracted/
+firmware/assets/**/license_pages/
+firmware/assets/reference/
+
+# Private research/history intentionally absent from the public edition
+firmware/assets/locked_route/
+firmware/docs/
+firmware/tools/
+firmware/screenshot.jpg
