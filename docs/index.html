@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta
       name="description"
-      content="MiaoPet ESP32：将 ESP32 小喵编程机改造成可照料、训练、战斗、进化并可靠存档的中文像素电子宠物。"
+      content="MiaoPet ESP32 是一套运行在小喵编程机上的中文电子宠物固件，提供喂食、训练、战斗、进化、存档和刷机包。"
     >
     <meta name="theme-color" content="#f2b134">
-    <title>MiaoPet ESP32 · 掌心里的像素伙伴</title>
+    <title>MiaoPet ESP32 · ESP32 电子宠物固件</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
@@ -41,11 +41,11 @@
     <main id="main">
       <section class="hero" id="top">
         <div class="hero-copy">
-          <p class="eyebrow"><span></span> 一台真的能刷进去的电子宠物机</p>
-          <h1>小喵不只会编程，<br>现在还得负责养宠物。</h1>
+          <p class="eyebrow"><span></span> ESP32 电子宠物固件</p>
+          <h1>我把小喵编程机<br>做成了电子宠物机。</h1>
           <p class="hero-lead">
-            MiaoPet 是给 160×128 小屏写的一套 ESP32 电子宠物固件。
-            可以喂食、训练、战斗、进化和保存进度；关机再开，它通常还认得你。
+            MiaoPet 跑在一块 160×128 的小屏上。你可以给宠物喂食，让它训练、战斗和进化，
+            进度会保存在设备里，下次开机接着玩。
           </p>
           <div class="hero-actions">
             <a class="button" data-release-link href="https://github.com/usottobloom-art/miaopet-esp32/releases/latest">下载刷机包</a>
@@ -98,7 +98,7 @@
       <section class="ticker" aria-label="项目能力概览">
         <div>
           <span>中文点阵 UI</span><i>◆</i><span>断电恢复</span><i>◆</i><span>战斗与进化</span><i>◆</i>
-          <span>Wi-Fi / NTP</span><i>◆</i><span>原生规则测试</span><i>◆</i><span>安全刷机</span>
+          <span>Wi-Fi / NTP</span><i>◆</i><span>原生规则测试</span><i>◆</i><span>备份后刷机</span>
         </div>
       </section>
 
@@ -106,10 +106,10 @@
         <div class="download-card reveal">
           <div>
             <p class="eyebrow light"><span></span> 已编译固件</p>
-            <h2>不用先装编译器，<br>下载以后就能刷。</h2>
+            <h2>编译好的文件<br>放在 Release 里。</h2>
             <p>
-              Apple 芯片 Mac 用户下载完整刷机包即可。第一次安装使用 4 MB 完整镜像；
-              已经运行相同分区版本时，才用应用镜像保留存档。
+              Apple 芯片 Mac 可以下载完整刷机包。第一次安装使用 4 MB 完整镜像；
+              设备已经运行相同分区版本时，可以用应用镜像更新并保留存档。
             </p>
             <div class="download-actions">
               <a class="button download-button" data-release-link href="https://github.com/usottobloom-art/miaopet-esp32/releases/latest">
@@ -130,7 +130,7 @@
       <section class="section feature-section" id="features">
         <div class="section-heading reveal">
           <p class="eyebrow"><span></span> 日常操作</p>
-          <h2>菜单不只是摆设，<br>每个按钮都得有点用。</h2>
+          <h2>每个菜单项<br>都有实际效果。</h2>
           <p>喂食会改变饱腹，训练会消耗体力，战斗会记录胜负，照料方式也会影响之后的成长。</p>
         </div>
 
@@ -150,8 +150,8 @@
               <span>⚡</span>
               <img src="assets/mech-spider.png" alt="机械蜘蛛">
             </div>
-            <h3>训练和打架</h3>
-            <p>训练面对小型目标，正式战斗会结算经验、胜负和伤病。没有莫名其妙的三次判定进度条。</p>
+            <h3>训练和战斗</h3>
+            <p>训练面对小型目标，正式战斗会结算经验、胜负和伤病。动画结束后直接出结果，不需要操作进度条。</p>
             <ul><li>可复现的规则结算</li><li>无多余时机进度条</li></ul>
           </article>
 
@@ -162,7 +162,7 @@
               <i>›</i><img src="assets/meca-dog.png" alt="机械宠物">
               <i>›</i><img src="assets/mecha-boss.png" alt="机甲进阶形态">
             </div>
-            <h3>不是到点就进化</h3>
+            <h3>成长要看平时怎么养</h3>
             <p>经验、训练、战绩和照料记录会共同影响成长结果。路线单独写成数据，规则也有自动测试。</p>
             <ul><li>条件式成长路径</li><li>像素形态分层</li></ul>
           </article>
@@ -173,7 +173,7 @@
         <div class="system-panel reveal">
           <div class="system-copy">
             <p class="eyebrow light"><span></span> 存档</p>
-            <h2>关机可以，<br>失忆不太行。</h2>
+            <h2>存档轮换写入<br>两个位置。</h2>
             <p>
               游戏会在 ESP32 的 NVS 中轮换保存两份记录。读取时检查序号、长度、字段范围和 CRC32；
               写入后再读回来比对，确认没写坏才算完成。
@@ -194,10 +194,10 @@
         <div class="offline-grid reveal">
           <div>
             <p class="eyebrow"><span></span> 离线时间</p>
-            <h3>它会长大，但不会乱算。</h3>
+            <h3>离线变化最多补算 24 小时。</h3>
             <p>
               设备没有独立 RTC。重新取得手动时间或 NTP 时间后，固件才会补算离线变化，
-              而且最多计算 24 小时。时间来源不可信时，就先按兵不动。
+              而且最多计算 24 小时。时间来源不可信时，不计算离线变化。
             </p>
           </div>
           <ol class="time-line">
@@ -212,8 +212,8 @@
       <section class="section hardware-section" id="hardware">
         <div class="section-heading compact reveal">
           <p class="eyebrow"><span></span> 目前测试过的硬件</p>
-          <h2>先把这一台做好。</h2>
-          <p>当前版本是在项目使用的这台小喵编程机上调试的。别的 ESP32 掌机即使长得很像，也请先核对引脚。</p>
+          <h2>我手头只有这一台。</h2>
+          <p>当前版本是在这台小喵编程机上调试的。别的 ESP32 掌机即使长得很像，也请先核对引脚。</p>
         </div>
 
         <div class="hardware-layout">
@@ -231,7 +231,7 @@
           <div class="engineering-list reveal">
             <article><span>01</span><div><h3>小屏分层</h3><p>规则、内容、存档、时间与 UI 解耦；动画只保留当前帧，控制 RAM 占用。</p></div></article>
             <article><span>02</span><div><h3>刷之前先备份</h3><p>应用镜像和 4 MB 完整镜像不是一回事。工具会先备份 Flash，写完再校验。</p></div></article>
-            <article><span>03</span><div><h3>没测过的就直说</h3><p>当前只有一个应用分区，不支持 A/B OTA；相似掌机也不保证能直接刷。</p></div></article>
+            <article><span>03</span><div><h3>当前兼容范围</h3><p>目前只有一个应用分区，不支持 A/B OTA；相似掌机也不保证能直接刷。</p></div></article>
           </div>
         </div>
       </section>
@@ -239,7 +239,7 @@
       <section class="section quality-section" id="quality">
         <div class="quality-copy reveal">
           <p class="eyebrow light"><span></span> 编译和测试</p>
-          <h2>不只是在照片里能运行。</h2>
+          <h2>先在电脑上测规则，<br>再编译固件。</h2>
           <p>游戏规则可以脱离 Arduino，用桌面 C++17 编译测试。固件本身也通过 PlatformIO 的 ESP32 构建。</p>
           <div class="quality-metrics">
             <div><b>18 / 18</b><span>native tests</span></div>
@@ -265,7 +265,7 @@ PASS test_sprite_facing
       <section class="section license-section" id="license">
         <div class="license-card reveal">
           <p class="eyebrow"><span></span> 素材从哪里来</p>
-          <h2>能说明来源的，才放进公开仓库。</h2>
+          <h2>素材来源和许可证<br>都记在仓库里。</h2>
           <p>
             代码采用 MIT 许可。网页中的演示素材使用原创或 CC0 内容，
             字体和第三方依赖继续遵循各自的许可证，详细记录可以在 NOTICE 中查看。
@@ -282,7 +282,7 @@ PASS test_sprite_facing
 
     <footer>
       <a class="brand footer-brand" href="#top"><span class="brand-mark">M</span><span>MiaoPet ESP32</span></a>
-      <p>一台小机器，一堆像素，还有比预想中多得多的存档代码。</p>
+      <p>这是我给小喵编程机做的电子宠物固件。</p>
       <a class="back-top" href="#top">回到顶部 ↑</a>
     </footer>
   </body>
