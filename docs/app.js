@@ -52,5 +52,8 @@ if (location.hostname.endsWith('.github.io')) {
     document.querySelectorAll('[data-repo-link]').forEach((link) => {
       link.href = `https://github.com/${owner}/${repository}`;
     });
+    document.querySelectorAll('[data-release-link]').forEach((link) => {
+      link.href = `https://github.com/${owner}/${repository}/releases/latest`;
+    });
   }
 }
