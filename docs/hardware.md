@@ -1,15 +1,16 @@
-# Hardware profile
+# 硬件记录
 
-## Verified target
+## 已经实际测试的设备
 
-- Device: 学而思“小喵编程机” hardware used by the project owner.
-- MCU: ESP32-D0WD revision 1.
-- Flash: 4 MB.
-- Display: ST7735, 160×128 physical pixels, landscape orientation.
-- Input: four-direction pad plus A and B buttons.
-- Audio: passive buzzer on GPIO 14.
+以下信息来自项目使用的那台学而思“小喵编程机”：
 
-## Display bus
+- ESP32-D0WD rev.1
+- 4 MB Flash
+- ST7735，物理分辨率 160×128，横屏
+- 四向方向键、A 键和 B 键
+- GPIO 14 上的无源蜂鸣器
+
+## 屏幕连接
 
 | Signal | GPIO |
 |---|---:|
@@ -19,19 +20,18 @@
 | DC | 4 |
 | RESET | 19 |
 
-The firmware uses `TFT_eSPI` with a 30 MHz write clock and 16 MHz read clock.
+固件使用 `TFT_eSPI`，写入时钟 30 MHz，读取时钟 16 MHz。
 
-## Verification boundary
+## 还有哪些没有确认
 
-The current source has been built and flashed on one device model. A public
-hardware guide still needs:
+目前只验证过这一款设备，下面这些资料仍不完整：
 
-- board front/back photographs and exact hardware revision;
-- a complete button GPIO table and evidence for external pull resistors;
-- power-path, USB and battery documentation;
-- boot-strap pin behavior when buttons are held during power-on;
-- current draw with screen on/off and low-voltage behavior;
-- cold boot, watchdog reset and unplug/replug recovery results.
+- 主板正反面照片和准确的硬件版本；
+- 全部按键 GPIO 与外部上下拉情况；
+- USB、电池和供电路径；
+- 开机时按住按键是否影响启动模式；
+- 屏幕亮灭时的实际电流和低电压表现；
+- 冷启动、看门狗复位以及重新插拔后的恢复测试。
 
-Do not infer compatibility with another ESP32 handheld only from matching MCU
-and display model.
+另一台掌机即使同样使用 ESP32 和 ST7735，也不代表可以直接刷。先核对引脚，
+真的。

@@ -1,8 +1,8 @@
 # Firmware
 
-这是 MiaoPet ESP32 的固件目录，目标硬件为 ESP32-D0WD、4 MB Flash、
-ST7735 160×128 横屏和六个实体按键。项目总览、公开发布边界与作品集说明见
-仓库根目录 [`README.md`](../README.md)。
+这里放的是 MiaoPet ESP32 固件本体。目标硬件为 ESP32-D0WD、4 MB Flash、
+ST7735 160×128 横屏和六个实体按键。项目介绍见仓库根目录
+[`README.md`](../README.md)，刷机步骤见 [`docs/flashing.md`](../docs/flashing.md)。
 
 ## 构建配置
 
@@ -42,10 +42,10 @@ SOURCE_DATE_EPOCH=1767225600 XIAOMIAO_BUILD_TZ_MINUTES=480 \
 - `src/content/`：内容目录和成长配置。
 - `test/native/`：可在电脑上编译的纯规则测试。
 
-## 数据与素材边界
+## 公开仓库里有什么
 
-本目录是可公开构建的 clean-room edition：包含 42 个原创形态、36 条原创
-成长/融合路线，以及原创或许可明确的点阵内容。真实设备备份、商业固件转录
-和未获再分发许可的素材不会进入公开历史。详见
+这里包含 42 个原创形态、36 条原创成长或融合路线，以及原创或许可明确的
+点阵内容。真实设备备份、商业固件转录和没有再分发许可的素材不会进入公开
+历史。详见
 [`../NOTICE.md`](../NOTICE.md) 与
 [`../docs/public-release-checklist.md`](../docs/public-release-checklist.md)。

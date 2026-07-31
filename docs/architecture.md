@@ -1,44 +1,41 @@
-# Architecture
+# 固件结构
 
-## Runtime layers
+代码大致分成五层：
 
-1. **Hardware adapters** — TFT display, six buttons, buzzer and ESP32 storage.
-2. **Services** — monotonic/runtime time, trusted UTC anchor, Wi-Fi/NTP and
-   save repository.
-3. **Pure rules** — care actions, time progression, battle and evolution.
-4. **Content** — species definitions, balance profiles and evolution edges.
-5. **UI state** — compact Chinese labels, menu state and short animations.
+1. **硬件适配**：屏幕、六个按键、蜂鸣器和 ESP32 存储。
+2. **基础服务**：运行时间、可信 UTC 时间、Wi-Fi/NTP 和存档读写。
+3. **游戏规则**：照料、时间变化、战斗和进化；这部分尽量不依赖 Arduino。
+4. **游戏内容**：宠物资料、数值配置和成长路线。
+5. **界面状态**：中文菜单、当前页面和短动画。
 
-Pure-rule modules avoid Arduino dependencies where possible. They are compiled
-with a desktop C++17 compiler for fast validation.
+不依赖硬件的规则会用桌面 C++17 编译测试。这样改一条进化条件时，不必每次
+都先刷进 ESP32 才知道有没有写坏。
 
-## Save V4
+## 存档为什么有两个槽
 
-V4 alternates between two NVS records. Each record contains a format marker,
-version, payload length, sequence number and CRC32. Load selects the newest
-valid sequence only after checking record length, field ranges and checksum.
-Save writes the inactive slot, reads it back and compares the bytes before the
-new sequence becomes authoritative.
+V4 存档在 NVS 中交替写入两份记录。每份记录包含格式标记、版本、数据长度、
+递增序号和 CRC32。
 
-Legacy V1/V2/V3 data is read-only during migration. A failed migration does
-not destroy the last valid legacy record.
+读取时先检查长度、字段范围和校验值，再选择序号较新的有效记录。保存时写入
+当前未使用的槽，读回来逐字节比对，确认正常后才承认这次保存成功。
 
-## Offline time
+旧版 V1/V2/V3 存档只读迁移。迁移失败不会覆盖最后一份还能用的旧记录。
 
-There is no independent battery-backed RTC. The device stores a last trusted
-UTC anchor and, after NTP or manual time becomes trustworthy again, applies a
-bounded offline delta. Clock rollback or missing trust never produces guessed
-growth.
+## 关机期间怎么计算时间
 
-## Partition layout
+设备没有独立的电池供电 RTC。固件会保存最后一次可信 UTC 时间，在手动校时
+或 NTP 恢复可信后，再补算一段受限的离线变化。时间倒退或来源不可信时，
+不会凭空猜一段成长。
+
+## 分区表
 
 | Name | Offset | Size | Purpose |
 |---|---:|---:|---|
-| NVS | `0x9000` | `0x5000` | settings and save records |
-| OTA data | `0xE000` | `0x2000` | boot metadata |
-| app0 | `0x10000` | `0x300000` | firmware application |
-| SPIFFS | `0x310000` | `0xE0000` | reserved filesystem |
-| coredump | `0x3F0000` | `0x10000` | crash diagnostics |
+| NVS | `0x9000` | `0x5000` | 设置和游戏存档 |
+| OTA data | `0xE000` | `0x2000` | 启动元数据 |
+| app0 | `0x10000` | `0x300000` | 固件应用 |
+| SPIFFS | `0x310000` | `0xE0000` | 预留文件系统 |
+| coredump | `0x3F0000` | `0x10000` | 崩溃诊断 |
 
-Only one application slot exists, so this layout does not provide A/B OTA
-rollback. That trade-off must remain explicit in release documentation.
+当前分区表只有一个应用槽，因此不支持 A/B OTA 回滚。发布时必须明确区分
+应用镜像和完整镜像，也不能把“可以刷写”写成“刷坏后一定能自动恢复”。
